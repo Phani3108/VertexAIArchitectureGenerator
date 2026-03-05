@@ -1,0 +1,211 @@
+{
+  "categories": {
+    "llm": {
+      "label": "LLM / Foundation Model",
+      "services": {
+        "vertex_ai_gemini_pro": {
+          "name": "Vertex AI Gemini Pro",
+          "description": "High-quality reasoning and generation for complex tasks.",
+          "tier": "MVP",
+          "monthly_base_cost": 0,
+          "cost_model": "per_token"
+        },
+        "vertex_ai_gemini_flash": {
+          "name": "Vertex AI Gemini Flash",
+          "description": "Fast, cost-efficient model for high-throughput workloads.",
+          "tier": "MVP",
+          "monthly_base_cost": 0,
+          "cost_model": "per_token"
+        }
+      }
+    },
+    "embeddings": {
+      "label": "Embedding Model",
+      "services": {
+        "vertex_ai_embeddings": {
+          "name": "Vertex AI Text Embeddings",
+          "description": "Generate semantic embeddings for retrieval and similarity search.",
+          "tier": "MVP",
+          "monthly_base_cost": 0,
+          "cost_model": "per_token"
+        }
+      }
+    },
+    "vector_db": {
+      "label": "Vector Database",
+      "services": {
+        "vertex_ai_vector_search": {
+          "name": "Vertex AI Vector Search",
+          "description": "Managed vector similarity search with billion-scale indexing.",
+          "tier": "MVP",
+          "monthly_base_cost": 50,
+          "cost_model": "per_query_plus_storage"
+        }
+      }
+    },
+    "app_compute": {
+      "label": "Application Compute",
+      "services": {
+        "cloud_run": {
+          "name": "Cloud Run",
+          "description": "Serverless container platform with auto-scaling. Ideal for MVPs and moderate traffic.",
+          "tier": "MVP",
+          "monthly_base_cost": 0,
+          "cost_model": "per_request"
+        },
+        "gke_autopilot": {
+          "name": "GKE Autopilot",
+          "description": "Managed Kubernetes with automatic node provisioning. Best for production workloads.",
+          "tier": "Production",
+          "monthly_base_cost": 200,
+          "cost_model": "per_pod"
+        }
+      }
+    },
+    "api_gateway": {
+      "label": "API Management",
+      "services": {
+        "cloud_endpoints": {
+          "name": "Cloud Endpoints / API Gateway",
+          "description": "Managed API gateway with authentication, rate limiting, and monitoring.",
+          "tier": "Production",
+          "monthly_base_cost": 0,
+          "cost_model": "per_call"
+        }
+      }
+    },
+    "data_storage": {
+      "label": "Object Storage",
+      "services": {
+        "cloud_storage": {
+          "name": "Cloud Storage",
+          "description": "Scalable object storage for documents, model artifacts, and training data.",
+          "tier": "MVP",
+          "monthly_base_cost": 0,
+          "cost_model": "per_gb"
+        }
+      }
+    },
+    "analytics": {
+      "label": "Data Analytics",
+      "services": {
+        "bigquery": {
+          "name": "BigQuery",
+          "description": "Serverless data warehouse for analytics, prompt logging, and evaluation datasets.",
+          "tier": "Production",
+          "monthly_base_cost": 0,
+          "cost_model": "per_query_tb"
+        }
+      }
+    },
+    "eventing": {
+      "label": "Event Streaming",
+      "services": {
+        "pubsub": {
+          "name": "Pub/Sub",
+          "description": "Asynchronous messaging for decoupled, event-driven AI pipelines.",
+          "tier": "Production",
+          "monthly_base_cost": 0,
+          "cost_model": "per_message"
+        }
+      }
+    },
+    "orchestration": {
+      "label": "Workflow Orchestration",
+      "services": {
+        "cloud_workflows": {
+          "name": "Cloud Workflows",
+          "description": "Serverless orchestration for multi-step AI pipelines and agent workflows.",
+          "tier": "Production",
+          "monthly_base_cost": 0,
+          "cost_model": "per_step"
+        },
+        "vertex_ai_pipelines": {
+          "name": "Vertex AI Pipelines",
+          "description": "ML pipeline orchestration for training, evaluation, and deployment workflows.",
+          "tier": "Enterprise",
+          "monthly_base_cost": 0,
+          "cost_model": "per_run"
+        }
+      }
+    },
+    "security": {
+      "label": "Security & Identity",
+      "services": {
+        "iam": {
+          "name": "Cloud IAM",
+          "description": "Fine-grained access control with service accounts, roles, and policies.",
+          "tier": "MVP",
+          "monthly_base_cost": 0,
+          "cost_model": "free"
+        },
+        "secret_manager": {
+          "name": "Secret Manager",
+          "description": "Secure storage for API keys, credentials, and sensitive configuration.",
+          "tier": "MVP",
+          "monthly_base_cost": 0,
+          "cost_model": "per_access"
+        },
+        "cloud_kms": {
+          "name": "Cloud KMS",
+          "description": "Customer-managed encryption keys for data-at-rest and data-in-transit.",
+          "tier": "Enterprise",
+          "monthly_base_cost": 1,
+          "cost_model": "per_key_version"
+        },
+        "vpc_service_controls": {
+          "name": "VPC Service Controls",
+          "description": "Security perimeters to prevent data exfiltration from GCP services.",
+          "tier": "Enterprise",
+          "monthly_base_cost": 0,
+          "cost_model": "free"
+        }
+      }
+    },
+    "observability": {
+      "label": "Observability & Monitoring",
+      "services": {
+        "cloud_logging": {
+          "name": "Cloud Logging",
+          "description": "Centralized log management for application, inference, and audit logs.",
+          "tier": "MVP",
+          "monthly_base_cost": 0,
+          "cost_model": "per_gb_ingested"
+        },
+        "cloud_monitoring": {
+          "name": "Cloud Monitoring",
+          "description": "Metrics, dashboards, and alerting for infrastructure and model performance.",
+          "tier": "Production",
+          "monthly_base_cost": 0,
+          "cost_model": "per_metric"
+        },
+        "cloud_trace": {
+          "name": "Cloud Trace",
+          "description": "Distributed tracing for latency analysis across AI pipeline stages.",
+          "tier": "Production",
+          "monthly_base_cost": 0,
+          "cost_model": "per_span"
+        }
+      }
+    },
+    "evaluation": {
+      "label": "Model Evaluation",
+      "services": {
+        "vertex_ai_evaluation": {
+          "name": "Vertex AI Model Evaluation",
+          "description": "Automated evaluation pipelines for model quality, safety, and bias.",
+          "tier": "Production",
+          "monthly_base_cost": 0,
+          "cost_model": "per_evaluation"
+        },
+        "vertex_ai_model_monitoring": {
+          "name": "Vertex AI Model Monitoring",
+          "description": "Continuous monitoring for prediction drift, skew, and feature attribution.",
+          "tier": "Enterprise",
+          "monthly_base_cost": 0,
+          "cost_model": "per_prediction"
+        }
+      }
+    }
+  }
+}

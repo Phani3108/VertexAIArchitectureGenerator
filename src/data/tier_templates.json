@@ -1,0 +1,193 @@
+{
+  "tiers": {
+    "MVP": {
+      "label": "MVP",
+      "description": "Minimum viable architecture for rapid prototyping and validation. Optimized for speed-to-market with serverless components.",
+      "color": "#34a853",
+      "compute": {
+        "primary": "Cloud Run",
+        "notes": "Serverless, auto-scaling, zero ops"
+      },
+      "llm": {
+        "primary": "Vertex AI Gemini Flash",
+        "notes": "Cost-efficient, low latency"
+      },
+      "vector_db": {
+        "primary": "Vertex AI Vector Search",
+        "notes": "Managed, no infrastructure overhead"
+      },
+      "storage": {
+        "primary": "Cloud Storage",
+        "notes": "Standard tier, single region"
+      },
+      "security": ["Cloud IAM (basic roles)", "Secret Manager"],
+      "observability": ["Cloud Logging (default)"],
+      "evaluation": [],
+      "estimated_setup_days": "3–7 days",
+      "estimated_monthly_floor": 50,
+      "included_services": [
+        "Cloud Run",
+        "Vertex AI Gemini Flash",
+        "Vertex AI Embeddings",
+        "Vertex AI Vector Search",
+        "Cloud Storage",
+        "Cloud IAM",
+        "Secret Manager",
+        "Cloud Logging"
+      ],
+      "not_included": [
+        "API Gateway",
+        "Pub/Sub",
+        "BigQuery",
+        "Cloud KMS",
+        "VPC Service Controls",
+        "Cloud Monitoring dashboards",
+        "Cloud Trace",
+        "Model evaluation pipeline",
+        "Model monitoring"
+      ]
+    },
+    "Production": {
+      "label": "Production",
+      "description": "Production-ready architecture with event-driven patterns, analytics, API management, and monitoring.",
+      "color": "#1a73e8",
+      "compute": {
+        "primary": "GKE Autopilot",
+        "fallback": "Cloud Run (for lighter services)",
+        "notes": "Container orchestration with auto-scaling"
+      },
+      "llm": {
+        "primary": "Vertex AI Gemini Pro",
+        "fallback": "Vertex AI Gemini Flash (for high-throughput paths)",
+        "notes": "Higher quality reasoning + flash for speed"
+      },
+      "vector_db": {
+        "primary": "Vertex AI Vector Search",
+        "notes": "Production-tuned indexing"
+      },
+      "storage": {
+        "primary": "Cloud Storage",
+        "notes": "Multi-region, lifecycle policies"
+      },
+      "analytics": {
+        "primary": "BigQuery",
+        "notes": "Prompt/response logging, usage analytics"
+      },
+      "eventing": {
+        "primary": "Pub/Sub",
+        "notes": "Async processing, event-driven pipelines"
+      },
+      "api_gateway": {
+        "primary": "Cloud Endpoints / API Gateway",
+        "notes": "Rate limiting, authentication, versioning"
+      },
+      "security": ["Cloud IAM (fine-grained)", "Secret Manager", "Cloud KMS"],
+      "observability": ["Cloud Logging", "Cloud Monitoring", "Cloud Trace"],
+      "evaluation": ["Vertex AI Model Evaluation"],
+      "estimated_setup_days": "2–4 weeks",
+      "estimated_monthly_floor": 500,
+      "included_services": [
+        "GKE Autopilot",
+        "Cloud Run",
+        "Vertex AI Gemini Pro",
+        "Vertex AI Gemini Flash",
+        "Vertex AI Embeddings",
+        "Vertex AI Vector Search",
+        "Cloud Storage",
+        "BigQuery",
+        "Pub/Sub",
+        "API Gateway",
+        "Cloud IAM",
+        "Secret Manager",
+        "Cloud KMS",
+        "Cloud Logging",
+        "Cloud Monitoring",
+        "Cloud Trace",
+        "Vertex AI Evaluation"
+      ],
+      "not_included": [
+        "VPC Service Controls",
+        "Model monitoring",
+        "Vertex AI Pipelines"
+      ]
+    },
+    "Enterprise": {
+      "label": "Regulated Enterprise",
+      "description": "Enterprise-grade architecture with full security perimeter, compliance controls, continuous model monitoring, and evaluation loops.",
+      "color": "#9334e6",
+      "compute": {
+        "primary": "GKE Autopilot",
+        "notes": "Private clusters, workload identity"
+      },
+      "llm": {
+        "primary": "Vertex AI Gemini Pro",
+        "notes": "With content safety filters and grounding"
+      },
+      "vector_db": {
+        "primary": "Vertex AI Vector Search",
+        "notes": "Private endpoints, CMEK encryption"
+      },
+      "storage": {
+        "primary": "Cloud Storage",
+        "notes": "CMEK, retention policies, dual-region"
+      },
+      "analytics": {
+        "primary": "BigQuery",
+        "notes": "Column-level security, audit trails"
+      },
+      "eventing": {
+        "primary": "Pub/Sub",
+        "notes": "With dead-letter topics and ordering"
+      },
+      "orchestration": {
+        "primary": "Vertex AI Pipelines",
+        "notes": "Automated retraining and evaluation"
+      },
+      "security": [
+        "Cloud IAM (organization policies)",
+        "Secret Manager",
+        "Cloud KMS (CMEK)",
+        "VPC Service Controls",
+        "Audit Logging",
+        "Binary Authorization"
+      ],
+      "observability": [
+        "Cloud Logging (with log sinks)",
+        "Cloud Monitoring (SLO dashboards)",
+        "Cloud Trace",
+        "Error Reporting"
+      ],
+      "evaluation": [
+        "Vertex AI Model Evaluation",
+        "Vertex AI Model Monitoring",
+        "Vertex AI Pipelines (automated eval)"
+      ],
+      "estimated_setup_days": "4–8 weeks",
+      "estimated_monthly_floor": 2000,
+      "included_services": [
+        "GKE Autopilot (private)",
+        "Vertex AI Gemini Pro",
+        "Vertex AI Gemini Flash",
+        "Vertex AI Embeddings",
+        "Vertex AI Vector Search (private)",
+        "Cloud Storage (CMEK)",
+        "BigQuery (column-level security)",
+        "Pub/Sub (ordered, DLQ)",
+        "API Gateway",
+        "Cloud Workflows",
+        "Vertex AI Pipelines",
+        "Cloud IAM (org policies)",
+        "Secret Manager",
+        "Cloud KMS (CMEK)",
+        "VPC Service Controls",
+        "Audit Logging",
+        "Cloud Logging (log sinks)",
+        "Cloud Monitoring (SLO)",
+        "Cloud Trace",
+        "Vertex AI Evaluation",
+        "Vertex AI Model Monitoring"
+      ],
+      "not_included": []
+    }
+  }
+}

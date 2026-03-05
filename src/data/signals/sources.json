@@ -1,0 +1,408 @@
+{
+  "sources": [
+    {
+      "id": "vertex-ai-gemini-docs",
+      "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/overview",
+      "type": "docs",
+      "provider": "google",
+      "title": "Vertex AI Generative AI Overview",
+      "tags": ["gemini", "vertex-ai", "llm", "foundation-model"],
+      "priority": 1,
+      "extract_rules": {
+        "heading_patterns": ["Overview", "Features", "Models", "Capabilities", "Use cases"],
+        "max_length": 3000
+      }
+    },
+    {
+      "id": "vertex-ai-gemini-models",
+      "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models",
+      "type": "docs",
+      "provider": "google",
+      "title": "Vertex AI Gemini Models",
+      "tags": ["gemini", "vertex-ai", "llm", "gemini-pro", "gemini-flash"],
+      "priority": 1,
+      "extract_rules": {
+        "heading_patterns": ["Models", "Gemini", "Flash", "Pro", "Capabilities"],
+        "max_length": 3000
+      }
+    },
+    {
+      "id": "vertex-ai-embeddings-docs",
+      "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/embeddings/get-text-embeddings",
+      "type": "docs",
+      "provider": "google",
+      "title": "Vertex AI Text Embeddings",
+      "tags": ["embeddings", "vertex-ai", "text-embeddings", "semantic-search"],
+      "priority": 1,
+      "extract_rules": {
+        "heading_patterns": ["Embeddings", "Text", "Dimensions", "Use cases", "Models"],
+        "max_length": 2000
+      }
+    },
+    {
+      "id": "vertex-ai-vector-search-docs",
+      "url": "https://cloud.google.com/vertex-ai/docs/vector-search/overview",
+      "type": "docs",
+      "provider": "google",
+      "title": "Vertex AI Vector Search Overview",
+      "tags": ["vector-search", "vertex-ai", "vector-db", "similarity-search"],
+      "priority": 1,
+      "extract_rules": {
+        "heading_patterns": ["Overview", "Features", "Index", "Endpoint", "Scaling"],
+        "max_length": 2500
+      }
+    },
+    {
+      "id": "cloud-run-docs",
+      "url": "https://cloud.google.com/run/docs/overview/what-is-cloud-run",
+      "type": "docs",
+      "provider": "google",
+      "title": "Cloud Run Overview",
+      "tags": ["cloud-run", "compute", "serverless", "containers"],
+      "priority": 1,
+      "extract_rules": {
+        "heading_patterns": ["Overview", "Features", "Auto-scaling", "Use cases", "Pricing"],
+        "max_length": 2000
+      }
+    },
+    {
+      "id": "gke-autopilot-docs",
+      "url": "https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview",
+      "type": "docs",
+      "provider": "google",
+      "title": "GKE Autopilot Overview",
+      "tags": ["gke", "gke-autopilot", "compute", "kubernetes"],
+      "priority": 1,
+      "extract_rules": {
+        "heading_patterns": ["Overview", "Autopilot", "Features", "Scaling", "Workloads"],
+        "max_length": 2000
+      }
+    },
+    {
+      "id": "bigquery-docs",
+      "url": "https://cloud.google.com/bigquery/docs/introduction",
+      "type": "docs",
+      "provider": "google",
+      "title": "BigQuery Overview",
+      "tags": ["bigquery", "analytics", "data-warehouse"],
+      "priority": 2,
+      "extract_rules": {
+        "heading_patterns": ["Overview", "Features", "Use cases", "Architecture", "ML"],
+        "max_length": 2000
+      }
+    },
+    {
+      "id": "pubsub-docs",
+      "url": "https://cloud.google.com/pubsub/docs/overview",
+      "type": "docs",
+      "provider": "google",
+      "title": "Pub/Sub Overview",
+      "tags": ["pubsub", "eventing", "messaging", "event-driven"],
+      "priority": 2,
+      "extract_rules": {
+        "heading_patterns": ["Overview", "Features", "Use cases", "Topics", "Subscriptions"],
+        "max_length": 2000
+      }
+    },
+    {
+      "id": "cloud-iam-docs",
+      "url": "https://cloud.google.com/iam/docs/overview",
+      "type": "docs",
+      "provider": "google",
+      "title": "Cloud IAM Overview",
+      "tags": ["iam", "security", "access-control", "service-accounts"],
+      "priority": 2,
+      "extract_rules": {
+        "heading_patterns": ["Overview", "Roles", "Policies", "Service accounts", "Best practices"],
+        "max_length": 2000
+      }
+    },
+    {
+      "id": "cloud-kms-docs",
+      "url": "https://cloud.google.com/kms/docs/key-management-service",
+      "type": "docs",
+      "provider": "google",
+      "title": "Cloud KMS Overview",
+      "tags": ["kms", "security", "encryption", "cmek"],
+      "priority": 2,
+      "extract_rules": {
+        "heading_patterns": ["Overview", "Key management", "Encryption", "CMEK", "Rotation"],
+        "max_length": 2000
+      }
+    },
+    {
+      "id": "secret-manager-docs",
+      "url": "https://cloud.google.com/secret-manager/docs/overview",
+      "type": "docs",
+      "provider": "google",
+      "title": "Secret Manager Overview",
+      "tags": ["secret-manager", "security", "secrets", "credentials"],
+      "priority": 2,
+      "extract_rules": {
+        "heading_patterns": ["Overview", "Features", "Versions", "Access control"],
+        "max_length": 1500
+      }
+    },
+    {
+      "id": "cloud-logging-docs",
+      "url": "https://cloud.google.com/logging/docs/overview",
+      "type": "docs",
+      "provider": "google",
+      "title": "Cloud Logging Overview",
+      "tags": ["cloud-logging", "observability", "logging", "audit"],
+      "priority": 2,
+      "extract_rules": {
+        "heading_patterns": ["Overview", "Features", "Log types", "Sinks", "Retention"],
+        "max_length": 1500
+      }
+    },
+    {
+      "id": "cloud-monitoring-docs",
+      "url": "https://cloud.google.com/monitoring/docs/monitoring-overview",
+      "type": "docs",
+      "provider": "google",
+      "title": "Cloud Monitoring Overview",
+      "tags": ["cloud-monitoring", "observability", "metrics", "alerting", "dashboards"],
+      "priority": 2,
+      "extract_rules": {
+        "heading_patterns": ["Overview", "Metrics", "Dashboards", "Alerting", "SLO"],
+        "max_length": 1500
+      }
+    },
+    {
+      "id": "cloud-trace-docs",
+      "url": "https://cloud.google.com/trace/docs/overview",
+      "type": "docs",
+      "provider": "google",
+      "title": "Cloud Trace Overview",
+      "tags": ["cloud-trace", "observability", "tracing", "latency"],
+      "priority": 2,
+      "extract_rules": {
+        "heading_patterns": ["Overview", "Features", "Traces", "Latency", "Spans"],
+        "max_length": 1500
+      }
+    },
+    {
+      "id": "vertex-ai-evaluation-docs",
+      "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview",
+      "type": "docs",
+      "provider": "google",
+      "title": "Vertex AI Model Evaluation",
+      "tags": ["model-evaluation", "vertex-ai", "evaluation", "quality"],
+      "priority": 2,
+      "extract_rules": {
+        "heading_patterns": ["Overview", "Evaluation", "Metrics", "Safety", "Quality"],
+        "max_length": 2000
+      }
+    },
+    {
+      "id": "vertex-ai-model-monitoring-docs",
+      "url": "https://cloud.google.com/vertex-ai/docs/model-monitoring/overview",
+      "type": "docs",
+      "provider": "google",
+      "title": "Vertex AI Model Monitoring",
+      "tags": ["model-monitoring", "vertex-ai", "drift", "observability"],
+      "priority": 2,
+      "extract_rules": {
+        "heading_patterns": ["Overview", "Monitoring", "Drift", "Skew", "Alerts"],
+        "max_length": 2000
+      }
+    },
+    {
+      "id": "vpc-service-controls-docs",
+      "url": "https://cloud.google.com/vpc-service-controls/docs/overview",
+      "type": "docs",
+      "provider": "google",
+      "title": "VPC Service Controls Overview",
+      "tags": ["vpc-sc", "security", "perimeter", "data-exfiltration"],
+      "priority": 3,
+      "extract_rules": {
+        "heading_patterns": ["Overview", "Service perimeters", "Access levels", "Features"],
+        "max_length": 1500
+      }
+    },
+    {
+      "id": "cloud-storage-docs",
+      "url": "https://cloud.google.com/storage/docs/introduction",
+      "type": "docs",
+      "provider": "google",
+      "title": "Cloud Storage Overview",
+      "tags": ["cloud-storage", "storage", "objects", "buckets"],
+      "priority": 3,
+      "extract_rules": {
+        "heading_patterns": ["Overview", "Features", "Storage classes", "Lifecycle"],
+        "max_length": 1500
+      }
+    },
+    {
+      "id": "vertex-ai-pricing",
+      "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      "type": "pricing",
+      "provider": "google",
+      "title": "Vertex AI Generative AI Pricing",
+      "tags": ["gemini", "vertex-ai", "llm", "embeddings", "pricing"],
+      "priority": 1,
+      "extract_rules": {
+        "heading_patterns": ["Pricing", "Gemini", "Embeddings", "Input", "Output", "Per"],
+        "table_extract": true,
+        "max_length": 4000
+      }
+    },
+    {
+      "id": "vertex-ai-vector-search-pricing",
+      "url": "https://cloud.google.com/vertex-ai/pricing#vector-search",
+      "type": "pricing",
+      "provider": "google",
+      "title": "Vertex AI Vector Search Pricing",
+      "tags": ["vector-search", "vertex-ai", "vector-db", "pricing"],
+      "priority": 1,
+      "extract_rules": {
+        "heading_patterns": ["Vector Search", "Pricing", "Storage", "Query", "Index"],
+        "table_extract": true,
+        "max_length": 2000
+      }
+    },
+    {
+      "id": "cloud-run-pricing",
+      "url": "https://cloud.google.com/run/pricing",
+      "type": "pricing",
+      "provider": "google",
+      "title": "Cloud Run Pricing",
+      "tags": ["cloud-run", "compute", "pricing"],
+      "priority": 2,
+      "extract_rules": {
+        "heading_patterns": ["Pricing", "CPU", "Memory", "Requests", "Free tier"],
+        "table_extract": true,
+        "max_length": 2000
+      }
+    },
+    {
+      "id": "gke-pricing",
+      "url": "https://cloud.google.com/kubernetes-engine/pricing",
+      "type": "pricing",
+      "provider": "google",
+      "title": "GKE Autopilot Pricing",
+      "tags": ["gke", "gke-autopilot", "compute", "pricing"],
+      "priority": 2,
+      "extract_rules": {
+        "heading_patterns": ["Pricing", "Autopilot", "CPU", "Memory", "Pod"],
+        "table_extract": true,
+        "max_length": 2000
+      }
+    },
+    {
+      "id": "bigquery-pricing",
+      "url": "https://cloud.google.com/bigquery/pricing",
+      "type": "pricing",
+      "provider": "google",
+      "title": "BigQuery Pricing",
+      "tags": ["bigquery", "analytics", "pricing"],
+      "priority": 2,
+      "extract_rules": {
+        "heading_patterns": ["Pricing", "On-demand", "Storage", "Streaming", "Query"],
+        "table_extract": true,
+        "max_length": 2000
+      }
+    },
+    {
+      "id": "gh-langchain",
+      "url": "https://api.github.com/repos/langchain-ai/langchain",
+      "type": "github",
+      "provider": "oss",
+      "title": "LangChain",
+      "tags": ["langchain", "orchestration", "rag-framework", "llm-framework"],
+      "priority": 1,
+      "extract_rules": { "max_length": 500 }
+    },
+    {
+      "id": "gh-llamaindex",
+      "url": "https://api.github.com/repos/run-llama/llama_index",
+      "type": "github",
+      "provider": "oss",
+      "title": "LlamaIndex",
+      "tags": ["llamaindex", "rag-framework", "data-framework", "retrieval"],
+      "priority": 1,
+      "extract_rules": { "max_length": 500 }
+    },
+    {
+      "id": "gh-opentelemetry-js",
+      "url": "https://api.github.com/repos/open-telemetry/opentelemetry-js",
+      "type": "github",
+      "provider": "oss",
+      "title": "OpenTelemetry JS",
+      "tags": ["opentelemetry", "observability", "tracing", "metrics", "instrumentation"],
+      "priority": 1,
+      "extract_rules": { "max_length": 500 }
+    },
+    {
+      "id": "gh-opentelemetry-python",
+      "url": "https://api.github.com/repos/open-telemetry/opentelemetry-python",
+      "type": "github",
+      "provider": "oss",
+      "title": "OpenTelemetry Python",
+      "tags": ["opentelemetry", "observability", "tracing", "python"],
+      "priority": 2,
+      "extract_rules": { "max_length": 500 }
+    },
+    {
+      "id": "gh-envoy",
+      "url": "https://api.github.com/repos/envoyproxy/envoy",
+      "type": "github",
+      "provider": "oss",
+      "title": "Envoy Proxy",
+      "tags": ["envoy", "api-gateway", "networking", "proxy", "service-mesh"],
+      "priority": 2,
+      "extract_rules": { "max_length": 500 }
+    },
+    {
+      "id": "gh-chromadb",
+      "url": "https://api.github.com/repos/chroma-core/chroma",
+      "type": "github",
+      "provider": "oss",
+      "title": "ChromaDB",
+      "tags": ["chromadb", "vector-db", "embeddings", "vector-search"],
+      "priority": 3,
+      "extract_rules": { "max_length": 500 }
+    },
+    {
+      "id": "gh-vertex-ai-sdk",
+      "url": "https://api.github.com/repos/googleapis/python-aiplatform",
+      "type": "github",
+      "provider": "google",
+      "title": "Vertex AI Python SDK",
+      "tags": ["vertex-ai", "sdk", "python", "google"],
+      "priority": 1,
+      "extract_rules": { "max_length": 500 }
+    },
+    {
+      "id": "gh-genkit",
+      "url": "https://api.github.com/repos/firebase/genkit",
+      "type": "github",
+      "provider": "google",
+      "title": "Firebase Genkit",
+      "tags": ["genkit", "orchestration", "llm-framework", "google"],
+      "priority": 2,
+      "extract_rules": { "max_length": 500 }
+    },
+    {
+      "id": "gh-ragas",
+      "url": "https://api.github.com/repos/explodinggradients/ragas",
+      "type": "github",
+      "provider": "oss",
+      "title": "RAGAS — RAG Assessment",
+      "tags": ["ragas", "evaluation", "rag-framework", "quality"],
+      "priority": 2,
+      "extract_rules": { "max_length": 500 }
+    },
+    {
+      "id": "gh-deepeval",
+      "url": "https://api.github.com/repos/confident-ai/deepeval",
+      "type": "github",
+      "provider": "oss",
+      "title": "DeepEval — LLM Evaluation",
+      "tags": ["deepeval", "evaluation", "llm-testing", "quality"],
+      "priority": 2,
+      "extract_rules": { "max_length": 500 }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "use_cases": {
+    "customer_support_ai": {
+      "name": "Customer Support AI",
+      "description": "AI-powered customer service with conversational agents, ticket routing, and knowledge retrieval.",
+      "workload_type": "chatbot",
+      "typical_scale": "100k–10M users",
+      "key_requirements": ["low latency", "high availability", "RAG", "multi-turn conversation"],
+      "data_sources": ["support_tickets", "knowledge_base", "product_docs"],
+      "default_model": "gemini_flash",
+      "rag_required": true
+    },
+    "enterprise_knowledge_assistant": {
+      "name": "Enterprise Knowledge Assistant",
+      "description": "Internal AI assistant for searching, summarizing, and reasoning over enterprise documents and data.",
+      "workload_type": "rag",
+      "typical_scale": "10k–1M users",
+      "key_requirements": ["document retrieval", "access control", "citation", "summarization"],
+      "data_sources": ["internal_docs", "confluence", "sharepoint", "bigquery"],
+      "default_model": "gemini_pro",
+      "rag_required": true
+    },
+    "agent_workflow_system": {
+      "name": "Agent Workflow System",
+      "description": "Multi-step autonomous agents that plan, execute tasks, and call external tools.",
+      "workload_type": "agent",
+      "typical_scale": "1k–500k users",
+      "key_requirements": ["tool calling", "planning", "state management", "observability"],
+      "data_sources": ["apis", "databases", "external_tools"],
+      "default_model": "gemini_pro",
+      "rag_required": false
+    },
+    "ai_copilot": {
+      "name": "AI Copilot",
+      "description": "Context-aware coding, writing, or domain-specific productivity assistant embedded in workflows.",
+      "workload_type": "copilot",
+      "typical_scale": "10k–5M users",
+      "key_requirements": ["inline suggestions", "context window", "streaming", "low latency"],
+      "data_sources": ["code_repos", "documentation", "user_context"],
+      "default_model": "gemini_flash",
+      "rag_required": true
+    },
+    "multimodal_document_ai": {
+      "name": "Multimodal Document AI",
+      "description": "Extract, classify, and reason over documents containing text, images, tables, and scanned content.",
+      "workload_type": "multimodal",
+      "typical_scale": "10k–1M documents/month",
+      "key_requirements": ["image understanding", "table extraction", "OCR", "structured output"],
+      "data_sources": ["pdfs", "images", "scanned_docs", "cloud_storage"],
+      "default_model": "gemini_pro",
+      "rag_required": false
+    },
+    "fraud_detection_ai": {
+      "name": "Fraud Detection AI",
+      "description": "Real-time transaction analysis using LLMs for anomaly explanation, pattern detection, and risk scoring.",
+      "workload_type": "fine_tuned",
+      "typical_scale": "1M–100M events/day",
+      "key_requirements": ["real-time scoring", "explainability", "low latency", "high throughput"],
+      "data_sources": ["transaction_streams", "user_profiles", "historical_patterns"],
+      "default_model": "gemini_flash",
+      "rag_required": false
+    },
+    "search_rag_application": {
+      "name": "Search + RAG Application",
+      "description": "Hybrid search combining semantic retrieval with generative answers over large document corpora.",
+      "workload_type": "rag",
+      "typical_scale": "100k–10M queries/month",
+      "key_requirements": ["semantic search", "hybrid ranking", "citation", "relevance tuning"],
+      "data_sources": ["document_corpus", "web_content", "structured_data"],
+      "default_model": "gemini_pro",
+      "rag_required": true
+    },
+    "voice_ai_assistant": {
+      "name": "Voice AI Assistant",
+      "description": "Speech-to-text, LLM reasoning, and text-to-speech pipeline for conversational voice interfaces.",
+      "workload_type": "multimodal",
+      "typical_scale": "10k–1M concurrent sessions",
+      "key_requirements": ["speech recognition", "low latency", "streaming", "voice synthesis"],
+      "data_sources": ["audio_streams", "knowledge_base", "user_profiles"],
+      "default_model": "gemini_flash",
+      "rag_required": true
+    },
+    "ai_content_generation": {
+      "name": "AI Content Generation",
+      "description": "Automated generation of marketing copy, reports, summaries, and creative content at scale.",
+      "workload_type": "chatbot",
+      "typical_scale": "1k–100k generations/day",
+      "key_requirements": ["brand voice", "template system", "content safety", "batch processing"],
+      "data_sources": ["brand_guidelines", "content_templates", "product_catalog"],
+      "default_model": "gemini_pro",
+      "rag_required": true
+    },
+    "recommendation_engine": {
+      "name": "Recommendation Engine",
+      "description": "AI-powered personalization using embeddings, user behavior analysis, and generative explanations.",
+      "workload_type": "fine_tuned",
+      "typical_scale": "1M–50M users",
+      "key_requirements": ["embeddings", "real-time scoring", "A/B testing", "explainability"],
+      "data_sources": ["user_behavior", "product_catalog", "interaction_history"],
+      "default_model": "gemini_flash",
+      "rag_required": true
+    }
+  }
+}

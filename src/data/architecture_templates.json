@@ -1,0 +1,145 @@
+{
+  "templates": {
+    "rag_cloud_run": {
+      "name": "RAG on Cloud Run",
+      "description": "Serverless RAG architecture with Vertex AI Gemini, Vector Search, and Cloud Run.",
+      "applicable_use_cases": ["enterprise_knowledge_assistant", "search_rag_application", "customer_support_ai", "ai_content_generation"],
+      "tiers": ["MVP", "Production"],
+      "nodes": [
+        { "id": "user", "label": "User / Client", "type": "external" },
+        { "id": "lb", "label": "Cloud Load Balancer", "type": "networking" },
+        { "id": "api", "label": "Cloud Run\\nAPI Service", "type": "compute" },
+        { "id": "embedder", "label": "Vertex AI\\nEmbeddings", "type": "ai" },
+        { "id": "vectordb", "label": "Vertex AI\\nVector Search", "type": "storage" },
+        { "id": "llm", "label": "Vertex AI\\nGemini", "type": "ai" },
+        { "id": "gcs", "label": "Cloud Storage\\nDocuments", "type": "storage" },
+        { "id": "bq", "label": "BigQuery\\nAnalytics", "type": "analytics" }
+      ],
+      "edges": [
+        ["user", "lb"],
+        ["lb", "api"],
+        ["api", "embedder"],
+        ["embedder", "vectordb"],
+        ["vectordb", "api"],
+        ["api", "llm"],
+        ["gcs", "embedder"],
+        ["api", "bq"]
+      ],
+      "mermaid": "%%{init: {\"theme\":\"neutral\"}}%%\ngraph TD\n  subgraph \"RAG Architecture — Cloud Run\"\n  user([\"User\"])\n  lb[\"Cloud Load\\nBalancer\"]\n  api[\"Cloud Run\\nAPI Service\"]\n  embedder[\"Vertex AI\\nEmbeddings\"]\n  vectordb[(\"Vertex AI\\nVector Search\")]\n  llm[\"Vertex AI\\nGemini\"]\n  gcs[(\"Cloud Storage\\nDocuments\")]\n  bq[(\"BigQuery\\nAnalytics\")]\n  user --> lb\n  lb --> api\n  api -->|\"embed query\"| embedder\n  embedder -->|\"search\"| vectordb\n  vectordb -->|\"top-K docs\"| api\n  api -->|\"prompt + context\"| llm\n  llm -->|\"response\"| api\n  gcs -->|\"index docs\"| embedder\n  api -->|\"log metrics\"| bq\n  end\n  style user fill:#e8f0fe,stroke:#1a73e8\n  style llm fill:#e6f4ea,stroke:#34a853\n  style embedder fill:#e6f4ea,stroke:#34a853\n  style vectordb fill:#fef7e0,stroke:#fbbc04\n  style bq fill:#fce8e6,stroke:#ea4335\n  style api fill:#f3e8fd,stroke:#9334e6"
+    },
+    "rag_gke": {
+      "name": "RAG on GKE Autopilot",
+      "description": "Production-grade RAG with GKE Autopilot, Pub/Sub event bus, and full observability.",
+      "applicable_use_cases": ["enterprise_knowledge_assistant", "search_rag_application", "customer_support_ai"],
+      "tiers": ["Production", "Enterprise"],
+      "nodes": [
+        { "id": "user", "label": "User / Client", "type": "external" },
+        { "id": "lb", "label": "Cloud Load Balancer", "type": "networking" },
+        { "id": "gateway", "label": "API Gateway", "type": "networking" },
+        { "id": "gke", "label": "GKE Autopilot\\nAPI Service", "type": "compute" },
+        { "id": "pubsub", "label": "Pub/Sub\\nEvent Bus", "type": "eventing" },
+        { "id": "embedder", "label": "Vertex AI\\nEmbeddings", "type": "ai" },
+        { "id": "vectordb", "label": "Vertex AI\\nVector Search", "type": "storage" },
+        { "id": "llm", "label": "Vertex AI\\nGemini", "type": "ai" },
+        { "id": "gcs", "label": "Cloud Storage", "type": "storage" },
+        { "id": "bq", "label": "BigQuery", "type": "analytics" },
+        { "id": "monitor", "label": "Cloud Monitoring\\n+ Trace", "type": "observability" }
+      ],
+      "edges": [
+        ["user", "lb"],
+        ["lb", "gateway"],
+        ["gateway", "gke"],
+        ["gke", "embedder"],
+        ["embedder", "vectordb"],
+        ["vectordb", "gke"],
+        ["gke", "llm"],
+        ["gke", "pubsub"],
+        ["pubsub", "bq"],
+        ["gcs", "embedder"],
+        ["gke", "monitor"]
+      ],
+      "mermaid": "%%{init: {\"theme\":\"neutral\"}}%%\ngraph TD\n  subgraph \"RAG Architecture — GKE Autopilot\"\n  user([\"User\"])\n  lb[\"Cloud Load\\nBalancer\"]\n  gateway[\"API Gateway\"]\n  gke[\"GKE Autopilot\\nAPI Service\"]\n  pubsub[\"Pub/Sub\\nEvent Bus\"]\n  embedder[\"Vertex AI\\nEmbeddings\"]\n  vectordb[(\"Vertex AI\\nVector Search\")]\n  llm[\"Vertex AI\\nGemini\"]\n  gcs[(\"Cloud Storage\")]\n  bq[(\"BigQuery\")]\n  monitor[\"Cloud Monitoring\\n+ Trace\"]\n  user --> lb\n  lb --> gateway\n  gateway --> gke\n  gke -->|\"embed query\"| embedder\n  embedder -->|\"search\"| vectordb\n  vectordb -->|\"top-K docs\"| gke\n  gke -->|\"prompt + context\"| llm\n  llm -->|\"response\"| gke\n  gke -->|\"events\"| pubsub\n  pubsub -->|\"analytics\"| bq\n  gcs -->|\"index docs\"| embedder\n  gke -.->|\"telemetry\"| monitor\n  end\n  style user fill:#e8f0fe,stroke:#1a73e8\n  style llm fill:#e6f4ea,stroke:#34a853\n  style embedder fill:#e6f4ea,stroke:#34a853\n  style vectordb fill:#fef7e0,stroke:#fbbc04\n  style bq fill:#fce8e6,stroke:#ea4335\n  style gke fill:#f3e8fd,stroke:#9334e6\n  style monitor fill:#e0f2f1,stroke:#009688"
+    },
+    "agent_system": {
+      "name": "Agent Workflow System",
+      "description": "Multi-step agent architecture with tool calling, state management, and orchestration.",
+      "applicable_use_cases": ["agent_workflow_system", "ai_copilot"],
+      "tiers": ["Production", "Enterprise"],
+      "nodes": [
+        { "id": "user", "label": "User / Client", "type": "external" },
+        { "id": "api", "label": "Cloud Run\\nAgent API", "type": "compute" },
+        { "id": "orchestrator", "label": "Cloud Workflows\\nOrchestrator", "type": "orchestration" },
+        { "id": "llm", "label": "Vertex AI\\nGemini", "type": "ai" },
+        { "id": "tools", "label": "Tool\\nExecutor", "type": "compute" },
+        { "id": "state", "label": "Firestore\\nAgent State", "type": "storage" },
+        { "id": "pubsub", "label": "Pub/Sub\\nEvents", "type": "eventing" },
+        { "id": "bq", "label": "BigQuery\\nTelemetry", "type": "analytics" }
+      ],
+      "edges": [
+        ["user", "api"],
+        ["api", "orchestrator"],
+        ["orchestrator", "llm"],
+        ["llm", "orchestrator"],
+        ["orchestrator", "tools"],
+        ["orchestrator", "state"],
+        ["orchestrator", "pubsub"],
+        ["pubsub", "bq"]
+      ],
+      "mermaid": "%%{init: {\"theme\":\"neutral\"}}%%\ngraph TD\n  subgraph \"Agent Workflow Architecture\"\n  user([\"User\"])\n  api[\"Cloud Run\\nAgent API\"]\n  orchestrator[\"Cloud Workflows\\nOrchestrator\"]\n  llm[\"Vertex AI\\nGemini\"]\n  tools[\"Tool\\nExecutor\"]\n  state[(\"Firestore\\nAgent State\")]\n  pubsub[\"Pub/Sub\\nEvents\"]\n  bq[(\"BigQuery\\nTelemetry\")]\n  user --> api\n  api --> orchestrator\n  orchestrator -->|\"reason\"| llm\n  llm -->|\"action plan\"| orchestrator\n  orchestrator -->|\"execute\"| tools\n  tools -->|\"results\"| orchestrator\n  orchestrator -->|\"persist\"| state\n  orchestrator -->|\"events\"| pubsub\n  pubsub --> bq\n  end\n  style user fill:#e8f0fe,stroke:#1a73e8\n  style llm fill:#e6f4ea,stroke:#34a853\n  style orchestrator fill:#fff3e0,stroke:#ff9800\n  style bq fill:#fce8e6,stroke:#ea4335"
+    },
+    "streaming_pipeline": {
+      "name": "Real-Time Streaming AI",
+      "description": "Event-driven architecture for real-time AI processing with Pub/Sub and Cloud Run.",
+      "applicable_use_cases": ["fraud_detection_ai", "recommendation_engine", "voice_ai_assistant"],
+      "tiers": ["Production", "Enterprise"],
+      "nodes": [
+        { "id": "source", "label": "Event Source\\n(App / IoT)", "type": "external" },
+        { "id": "pubsub_in", "label": "Pub/Sub\\nIngestion", "type": "eventing" },
+        { "id": "processor", "label": "Cloud Run\\nProcessor", "type": "compute" },
+        { "id": "llm", "label": "Vertex AI\\nGemini Flash", "type": "ai" },
+        { "id": "embedder", "label": "Vertex AI\\nEmbeddings", "type": "ai" },
+        { "id": "vectordb", "label": "Vertex AI\\nVector Search", "type": "storage" },
+        { "id": "pubsub_out", "label": "Pub/Sub\\nResults", "type": "eventing" },
+        { "id": "bq", "label": "BigQuery\\nAnalytics", "type": "analytics" },
+        { "id": "sink", "label": "Downstream\\nService", "type": "external" }
+      ],
+      "edges": [
+        ["source", "pubsub_in"],
+        ["pubsub_in", "processor"],
+        ["processor", "llm"],
+        ["processor", "embedder"],
+        ["embedder", "vectordb"],
+        ["vectordb", "processor"],
+        ["processor", "pubsub_out"],
+        ["pubsub_out", "sink"],
+        ["pubsub_out", "bq"]
+      ],
+      "mermaid": "%%{init: {\"theme\":\"neutral\"}}%%\ngraph TD\n  subgraph \"Real-Time Streaming AI\"\n  source([\"Event Source\"])\n  pubsub_in[\"Pub/Sub\\nIngestion\"]\n  processor[\"Cloud Run\\nProcessor\"]\n  llm[\"Vertex AI\\nGemini Flash\"]\n  embedder[\"Vertex AI\\nEmbeddings\"]\n  vectordb[(\"Vertex AI\\nVector Search\")]\n  pubsub_out[\"Pub/Sub\\nResults\"]\n  bq[(\"BigQuery\\nAnalytics\")]\n  sink([\"Downstream\\nService\"])\n  source --> pubsub_in\n  pubsub_in --> processor\n  processor -->|\"inference\"| llm\n  processor -->|\"embed\"| embedder\n  embedder -->|\"search\"| vectordb\n  vectordb -->|\"matches\"| processor\n  processor --> pubsub_out\n  pubsub_out --> sink\n  pubsub_out --> bq\n  end\n  style source fill:#e8f0fe,stroke:#1a73e8\n  style llm fill:#e6f4ea,stroke:#34a853\n  style embedder fill:#e6f4ea,stroke:#34a853\n  style vectordb fill:#fef7e0,stroke:#fbbc04\n  style bq fill:#fce8e6,stroke:#ea4335"
+    },
+    "multimodal_pipeline": {
+      "name": "Multimodal Document Processing",
+      "description": "Pipeline for processing documents with text, images, and tables using multimodal models.",
+      "applicable_use_cases": ["multimodal_document_ai", "ai_content_generation"],
+      "tiers": ["MVP", "Production"],
+      "nodes": [
+        { "id": "upload", "label": "Document\\nUpload", "type": "external" },
+        { "id": "gcs", "label": "Cloud Storage\\nRaw Documents", "type": "storage" },
+        { "id": "processor", "label": "Cloud Run\\nDocument Processor", "type": "compute" },
+        { "id": "llm", "label": "Vertex AI\\nGemini Pro (Multimodal)", "type": "ai" },
+        { "id": "output_gcs", "label": "Cloud Storage\\nProcessed Output", "type": "storage" },
+        { "id": "bq", "label": "BigQuery\\nStructured Data", "type": "analytics" },
+        { "id": "api", "label": "Cloud Run\\nResults API", "type": "compute" }
+      ],
+      "edges": [
+        ["upload", "gcs"],
+        ["gcs", "processor"],
+        ["processor", "llm"],
+        ["llm", "processor"],
+        ["processor", "output_gcs"],
+        ["processor", "bq"],
+        ["bq", "api"]
+      ],
+      "mermaid": "%%{init: {\"theme\":\"neutral\"}}%%\ngraph TD\n  subgraph \"Multimodal Document Processing\"\n  upload([\"Document Upload\"])\n  gcs[(\"Cloud Storage\\nRaw Documents\")]\n  processor[\"Cloud Run\\nDocument Processor\"]\n  llm[\"Vertex AI\\nGemini Pro\\n(Multimodal)\"]\n  output_gcs[(\"Cloud Storage\\nProcessed Output\")]\n  bq[(\"BigQuery\\nStructured Data\")]\n  api[\"Cloud Run\\nResults API\"]\n  upload --> gcs\n  gcs --> processor\n  processor -->|\"extract + reason\"| llm\n  llm -->|\"structured output\"| processor\n  processor --> output_gcs\n  processor --> bq\n  bq --> api\n  end\n  style upload fill:#e8f0fe,stroke:#1a73e8\n  style llm fill:#e6f4ea,stroke:#34a853\n  style bq fill:#fce8e6,stroke:#ea4335"
+    }
+  }
+}
