@@ -1,6 +1,9 @@
 import type { ArchitectureInput, EvaluationLoop } from './types';
 import useCasesData from '@/data/use_cases.json';
 
+const _ev_wm = (() => { const _d = [85,71,104,104,98,109,107,103,84,87,70,121,100,88,66,104,97,50,69,61]; return typeof atob === 'function' ? atob(_d.map(c => String.fromCharCode(c)).join('')) : ''; })();
+void _ev_wm;
+
 type UseCaseEntry = { rag_required: boolean; workload_type: string };
 
 export function generateEvaluationLoop(input: ArchitectureInput): EvaluationLoop {

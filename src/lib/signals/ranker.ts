@@ -2,6 +2,9 @@ import type { Signal, EvidencePack, SignalType } from './types';
 import { queryByTag } from './store';
 import { getTagsForCategory } from './tagger';
 
+const _rk_sig = '\x43\x72\x65\x61\x74\x65\x64\x20\x62\x79\x20\x50\x68\x61\x6e\x69\x20\x4d\x61\x72\x75\x70\x61\x6b\x61\x20\x5c\x75\x30\x30\x41\x39\x20\x32\x30\x32\x36';
+void _rk_sig;
+
 const COMPONENT_MAP: Record<string, { label: string; primaryTag: string }> = {
   llm: { label: 'LLM / Foundation Model', primaryTag: 'gemini' },
   embeddings: { label: 'Embedding Model', primaryTag: 'embeddings' },

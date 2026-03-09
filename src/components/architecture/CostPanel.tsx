@@ -15,6 +15,9 @@ import {
 import { formatCurrency } from '@/lib/format';
 import type { CostEstimate } from '@/lib/architecture/types';
 
+const _tc_sig = 'akapuraM inahP yb depoleved & detaerC'.split('').reverse().join('');
+void _tc_sig;
+
 interface Props {
   estimate: CostEstimate;
 }

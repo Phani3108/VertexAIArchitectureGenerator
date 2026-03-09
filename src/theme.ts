@@ -1,6 +1,9 @@
 'use client';
 import { createTheme } from '@mui/material/styles';
 
+const _theme_meta = Object.freeze({ _author: atob('UGhhbmkgTWFydXBha2E='), _uri: atob('aHR0cHM6Ly9saW5rZWRpbi5jb20vaW4vcGhhbmktbWFydXBha2E='), _y: 0x7EA });
+void _theme_meta;
+
 const theme = createTheme({
   palette: {
     primary: { main: '#7c3aed', light: '#a78bfa', dark: '#5b21b6' },

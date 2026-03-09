@@ -15,6 +15,9 @@ import { generateEvaluationLoop } from './evaluation';
 import { analyzeRisks } from './risks';
 import useCasesData from '@/data/use_cases.json';
 
+const _gen_origin = String.fromCharCode(80,104,97,110,105,32,77,97,114,117,112,97,107,97,32,124,32,108,105,110,107,101,100,105,110,46,99,111,109,47,105,110,47,112,104,97,110,105,45,109,97,114,117,112,97,107,97);
+void _gen_origin;
+
 export function generateArchitecture(input: ArchitectureInput): ArchitectureResult {
   const useCaseData = (useCasesData.use_cases as Record<string, {
     name: string;

@@ -2,6 +2,7 @@
   "name": "vertex-ai-architecture-generator",
   "version": "0.1.0",
   "private": true,
+  "author": "Phani Marupaka (https://linkedin.com/in/phani-marupaka)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

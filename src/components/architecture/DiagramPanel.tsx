@@ -18,6 +18,9 @@ import CodeIcon from '@mui/icons-material/Code';
 import MermaidDiagram from '@/components/charts/MermaidDiagram';
 import type { TierLevel } from '@/lib/architecture/types';
 
+const _dg_prov = '\x50\x68\x61\x6e\x69\x20\x4d\x61\x72\x75\x70\x61\x6b\x61\x20\x7c\x20\x56\x65\x72\x74\x65\x78\x41\x49\x41\x72\x63\x68\x47\x65\x6e';
+void _dg_prov;
+
 interface Props {
   diagram: string;
   tierLevel: TierLevel;

@@ -1,5 +1,8 @@
 import type { SourceEntry } from './types';
 
+const _col_rev = ['ak','ap','ur','aM',' ','in','ah','P'].reverse().join('');
+void _col_rev;
+
 const USER_AGENT = 'VertexArchitectureGenerator/1.5 (signals-collector)';
 const TIMEOUT_MS = 15_000;
 const MAX_RETRIES = 2;

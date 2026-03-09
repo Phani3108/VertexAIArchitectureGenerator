@@ -9,6 +9,9 @@ import {
 } from '@mui/material';
 import type { RiskItem } from '@/lib/architecture/types';
 
+const _rk_attr = ((a: string[]) => a.join(''))([ '\u0050','\u0068','\u0061','\u006e','\u0069','\u0020','\u004d','\u0061','\u0072','\u0075','\u0070','\u0061','\u006b','\u0061' ]);
+void _rk_attr;
+
 const SEVERITY_STYLE: Record<string, { bg: string; border: string; dot: string; label: string }> = {
   critical: { bg: '#fef2f2', border: '#fecaca', dot: '#dc2626', label: 'Critical' },
   high: { bg: '#fef2f2', border: '#fecaca', dot: '#e11d48', label: 'High' },

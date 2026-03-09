@@ -19,6 +19,8 @@ body {
 }
 
 :root {
+  --_pm-sig: 'Phani Marupaka | linkedin.com/in/phani-marupaka';
+  --_pm-copy: '\00A9 2026 Phani Marupaka';
   --violet-50: #f5f3ff;
   --violet-100: #ede9fe;
   --violet-200: #ddd6fe;
@@ -80,6 +82,19 @@ body {
 @keyframes pulse-ring {
   0% { transform: scale(0.95); opacity: 1; }
   100% { transform: scale(1.15); opacity: 0; }
+}
+
+[data-provenance]::after {
+  content: var(--_pm-sig);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .mesh-gradient {
